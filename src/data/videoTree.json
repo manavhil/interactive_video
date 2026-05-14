@@ -6,7 +6,7 @@
       "title": "Dentist Edge — Training Module",
       "source": {
         "type": "local",
-        "url": "/videos/EdgeSample.mp4"
+        "url": "https://hik5auxp6bgmxvqq.public.blob.vercel-storage.com/EdgeSample.mp4"
       },
       "decisionPoints": [
         {
@@ -32,7 +32,7 @@
       "title": "Scheduling Coordinator — Workflow",
       "source": {
         "type": "local",
-        "url": "/videos/EdgeSample.mp4",
+        "url": "https://hik5auxp6bgmxvqq.public.blob.vercel-storage.com/EdgeSample.mp4",
         "startTime": 21.1
       },
       "decisionPoints": []

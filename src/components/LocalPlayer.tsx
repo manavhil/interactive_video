@@ -15,7 +15,8 @@ export function LocalPlayer({ url, paused, startTime, maxTime, onTimeUpdate, onR
   const [ccEnabled, setCcEnabled] = useState(true);
   const [currentCaption, setCurrentCaption] = useState("");
   const [hasTrack, setHasTrack] = useState(false);
-  const trackUrl = url.replace(/\.[^.]+$/, ".vtt");
+  const filename = url.split("/").pop()?.replace(/\.[^.]+$/, "") ?? "";
+  const trackUrl = `/videos/${filename}.vtt`;
 
   useEffect(() => {
     fetch(trackUrl, { method: "HEAD" })
