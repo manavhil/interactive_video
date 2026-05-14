@@ -5,7 +5,6 @@ import { YouTubePlayer } from "./YouTubePlayer";
 import { LocalPlayer } from "./LocalPlayer";
 import { ComingSoon } from "./ComingSoon";
 import { DecisionOverlay } from "./DecisionOverlay";
-import { PathBreadcrumb } from "./PathBreadcrumb";
 
 interface Props {
   tree: VideoTree;
@@ -79,23 +78,7 @@ export function BranchingVideoPlayer({ tree, onBack }: Props) {
     }
   }, [onBack]);
 
-  const handleNavigate = useCallback(
-    (nodeId: string) => {
-      setTransitioning(true);
-      setTimeout(() => {
-        setActiveDecision(null);
-        setPaused(false);
-        setCurrentNodeId(nodeId);
-        const idx = path.findIndex((p) => p.id === nodeId);
-        if (idx >= 0) setPath(path.slice(0, idx + 1));
-        triggeredRef.current = new Set();
-        setTransitioning(false);
-      }, 600);
-    },
-    [path]
-  );
-
-  const handleReady = useCallback(() => {
+const handleReady = useCallback(() => {
     setPaused(false);
   }, []);
 

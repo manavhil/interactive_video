@@ -71,11 +71,7 @@ export function Header({ onLogoClick }: Props) {
           </span>
         </button>
 
-        <NavHeader
-          onNavigate={(page) => {
-            if (page === "home") onLogoClick();
-          }}
-        />
+        <NavHeader />
 
         <div style={{ width: "120px" }} />
       </div>
