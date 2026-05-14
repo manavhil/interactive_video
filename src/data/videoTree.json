@@ -1,0 +1,67 @@
+{
+  "startNodeId": "intro",
+  "nodes": {
+    "intro": {
+      "id": "intro",
+      "title": "Dentist Edge — Training Module",
+      "source": {
+        "type": "local",
+        "url": "/videos/EdgeSample.mp4"
+      },
+      "decisionPoints": [
+        {
+          "pauseAtSeconds": 21.1,
+          "question": "Which person does the scenario start with?",
+          "options": [
+            {
+              "label": "Scheduling Coordinator",
+              "description": "Play the remaining part of this video",
+              "nextNodeId": "scheduling-coordinator"
+            },
+            {
+              "label": "Doctor",
+              "description": "Switch to the doctor's perspective",
+              "nextNodeId": "doctor"
+            }
+          ]
+        }
+      ]
+    },
+    "scheduling-coordinator": {
+      "id": "scheduling-coordinator",
+      "title": "Scheduling Coordinator — Workflow",
+      "source": {
+        "type": "local",
+        "url": "/videos/EdgeSample.mp4",
+        "startTime": 21.1
+      },
+      "decisionPoints": []
+    },
+    "doctor": {
+      "id": "doctor",
+      "title": "Doctor — Coming Soon",
+      "source": {
+        "type": "coming-soon",
+        "url": ""
+      },
+      "decisionPoints": [
+        {
+          "pauseAtSeconds": 9999,
+          "question": "This video is coming soon!",
+          "options": [
+            {
+              "label": "Go to Scheduling Coordinator",
+              "description": "Watch the coordinator's workflow instead",
+              "nextNodeId": "scheduling-coordinator"
+            },
+            {
+              "label": "Start Over",
+              "description": "Return to the beginning",
+              "nextNodeId": "intro"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
